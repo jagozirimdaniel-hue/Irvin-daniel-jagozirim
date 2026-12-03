@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Personal Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Connection -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript Connection -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- BACKGROUND ANIMATION -->
+    <div class="background-effects">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orb orb-three"></div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar glass">
+
+        <a href="#home" class="logo">MY<span>PORTFOLIO.</span></a>
+
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+    <main class="portfolio">
+
+        <!-- 1. HERO SECTION -->
+        <section class="hero glass reveal" id="home">
+
+            <div class="profile-image">
+                <img src="irvinpic.png" alt="irinpic.png">
+            </div>
+
+            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hello, I'm <span>Your Name</span></h1>
+
+            <h2>
+                I'm a <span class="typing-text">Web Developer</span>
+            </h2>
+
+            <p class="hero-description">
+                I create beautiful, modern and user-friendly
+                digital experiences through creativity,
+                design and technology.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="primary-btn">
+                    View My Work →
+                </a>
+
+                <a href="#contact" class="secondary-btn">
+                    Contact Me
+                </a>
+            </div>
+
+            <div class="scroll-indicator">
+                ↓ Scroll to explore
+            </div>
+
+        </section>
+
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section class="section glass reveal" id="about">
+
+            <div class="section-heading">
+                <p class="section-label">GET TO KNOW ME</p>
+                <h2>About <span>Me</span></h2>
+            </div>
+
+            <p class="about-description">
+                Hello! I'm a creative and passionate
+                web developer and UI/UX designer.
+
+                I enjoy creating modern websites and
+                beautiful user interfaces that solve
+                real problems.
+
+                My goal is to combine creativity and
+                technology to build meaningful digital
+                experiences.
+            </p>
+
+            <div class="about-details">
+
+                <div class="detail-card">
+                    <h3>My Focus</h3>
+                    <p>Web Development & UI/UX Design</p>
+                </div>
+
+                <div class="detail-card">
+                    <h3>My Location</h3>
+                    <p>Nigeria</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 3. SKILLS SECTION -->
+        <section class="section glass reveal" id="skills">
+
+            <div class="section-heading">
+                <p class="section-label">WHAT I CAN DO</p>
+                <h2>My <span>Skills</span></h2>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <span class="skill-icon">🌐</span>
+                    <h3>HTML</h3>
+                    <p>Website structure</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-icon">🎨</span>
+                    <h3>CSS</h3>
+                    <p>Website styling</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-icon">⚡</span>
+                    <h3>JavaScript</h3>
+                    <p>Web interactions</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-icon">✏️</span>
+                    <h3>Figma</h3>
+                    <p>Interface design</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-icon">💎</span>
+                    <h3>UI/UX</h3>
+                    <p>User experience</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-icon">📱</span>
+                    <h3>Responsive Design</h3>
+                    <p>Mobile-friendly layouts</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 4. PROJECTS SECTION -->
+        <section class="section glass reveal" id="projects">
+
+            <div class="section-heading">
+                <p class="section-label">MY RECENT WORK</p>
+                <h2>Featured <span>Projects</span></h2>
+            </div>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <div class="project-visual ride-visual">
+                        🚗
+                    </div>
+
+                    <div class="project-info">
+                        <p class="project-category">UI/UX DESIGN</p>
+                        <h3>Ride Booking App</h3>
+                        <p>
+                            A modern mobile application
+                            concept for booking rides.
+                        </p>
+                        <div class="project-tags">
+                            <span>Figma</span>
+                            <span>UI/UX</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card">
+                    <div class="project-visual industrial-visual">
+                        🏗️
+                    </div>
+
+                    <div class="project-info">
+                        <p class="project-category">WEB DESIGN</p>
+                        <h3>Industrial Website</h3>
+                        <p>
+                            A professional industrial
+                            services website concept.
+                        </p>
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card">
+                    <div class="project-visual home-visual">
+                        🏠
+                    </div>
+
+                    <div class="project-info">
+                        <p class="project-category">APP DESIGN</p>
+                        <h3>Smart Home App</h3>
+                        <p>
+                            A digital home control
+                            application concept.
+                        </p>
+                        <div class="project-tags">
+                            <span>Figma</span>
+                            <span>UI Design</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- 5. EXPERIENCE SECTION -->
+        <section class="section glass reveal" id="experience">
+
+            <div class="section-heading">
+                <p class="section-label">MY JOURNEY</p>
+                <h2>Learning & <span>Experience</span></h2>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <p class="timeline-date">MY DESIGN JOURNEY</p>
+                    <h3>UI/UX Design</h3>
+                    <p>
+                        Learning to create modern interfaces
+                        and user-friendly digital products
+                        using Figma.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <p class="timeline-date">MY CODING JOURNEY</p>
+                    <h3>Web Development</h3>
+                    <p>
+                        Building my coding foundation
+                        with HTML, CSS and JavaScript.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 6. CONTACT SECTION -->
+        <section class="section glass reveal" id="contact">
+
+            <div class="section-heading">
+                <p class="section-label">LET'S CONNECT</p>
+                <h2>Contact <span>Me</span></h2>
+            </div>
+
+            <p class="contact-description">
+                Have a project in mind or want to
+                collaborate? Send me a message.
+                Let's create something amazing!
+            </p>
+
+            <div class="contact-layout">
+
+                <div class="contact-information">
+
+                    <div class="contact-card">
+                        <span>✉️</span>
+                        <div>
+                            <h3>Email</h3>
+                            <a href="mailto:yourname@gmail.com">
+                                yourname@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <span>📍</span>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Nigeria</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <span>💼</span>
+                        <div>
+                            <h3>Availability</h3>
+                            <p>Open to opportunities</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT FORM -->
+                <form class="contact-form" id="contact-form">
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Your Name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Your Email"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="Subject"
+                        required
+                    >
+
+                    <textarea
+                        id="message"
+                        placeholder="Write your message..."
+                        rows="5"
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="primary-btn">
+                        Send Message →
+                    </button>
+
+                    <p id="form-status" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- 7. FOOTER SECTION -->
+    <footer class="footer">
+
+        <a href="#home" class="footer-logo">
+            MY<span>PORTFOLIO.</span>
+        </a>
+
+        <p>
+            Designing ideas. Building experiences.
+            Creating possibilities.
+        </p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-line"></div>
+
+        <p class="copyright">
+            © <span id="year"></span> irvin daniel.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    
+<script src="script.js"></script>
+
+</body>
+</html>

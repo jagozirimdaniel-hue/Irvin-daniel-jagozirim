@@ -1,0 +1,145 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101B18;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 30px 15px;
+}
+
+
+.hero {
+    background: #172721;
+    text-align: center;
+    padding: 60px 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.hero img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #D6AA58;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    color: #D6AA58;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero h3 {
+    color: #BFCAC3;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #C5CEC9;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: #D6AA58;
+    color: #101B18;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+
+.about,
+.skills,
+.projects {
+    background: #172721;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #D6AA58;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #C5CEC9;
+    line-height: 1.8;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill-list span {
+    background: #263B32;
+    color: white;
+    border: 1px solid #405B4D;
+    padding: 12px 20px;
+    border-radius: 30px;
+}
+
+
+.project-card {
+    background: #20352C;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.project-card h3 {
+    color: #D6AA58;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: #C5CEC9;
+    line-height: 1.7;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border: 1px solid #D6AA58;
+}
+
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .about,
+    .skills,
+    .projects {
+        padding: 20px;
+    }
+
+    .skill-list span {
+        font-size: 12px;
+    }
+
+}
