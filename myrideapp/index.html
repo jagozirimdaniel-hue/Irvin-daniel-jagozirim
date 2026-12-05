@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#05070d" />
+<title>Vin-Jea Ride — Aba, Abia State</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VIN-JEA RIDE  ·  DESIGN TOKENS
+   Black + Electric Blue · Glassmorphism
+   ============================================================ */
+:root{
+  --blue:#0a84ff;
+  --blue-2:#00e5ff;
+  --blue-3:#4dd2ff;
+  --bg:#05070d;
+  --bg-2:#080d18;
+  --text:#eaf2ff;
+  --muted:rgba(234,242,255,.58);
+  --faint:rgba(234,242,255,.34);
+  --glass:rgba(255,255,255,.065);
+  --glass-2:rgba(255,255,255,.035);
+  --stroke:rgba(255,255,255,.13);
+  --stroke-2:rgba(255,255,255,.07);
+  --danger:#ff4d6d;
+  --good:#22e0a1;
+  --gold:#ffcf5c;
+  --r-lg:24px;
+  --r-md:18px;
+  --r-sm:13px;
+  --shadow:0 22px 50px rgba(0,0,0,.55);
+  --glow:0 0 24px rgba(10,132,255,.55), 0 0 60px rgba(0,229,255,.22);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:
+    radial-gradient(900px 620px at 12% -6%, #06253f 0%, transparent 62%),
+    radial-gradient(760px 560px at 96% 106%, #0a1a30 0%, transparent 58%),
+    #03050a;
+  color:var(--text);
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;overflow:hidden;
+}
+
+/* ============================================================
+   PHONE SHELL
+   ============================================================ */
+.phone{
+  position:relative;
+  width:min(432px,100vw);
+  height:min(908px,100vh);
+  background:var(--bg);
+  border-radius:38px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:
+    0 50px 130px rgba(0,120,255,.20),
+    0 0 0 1px rgba(255,255,255,.07),
+    inset 0 0 90px rgba(10,132,255,.05);
+}
+@media (max-width:480px){
+  .phone{border-radius:0;height:100vh;width:100vw}
+}
+
+.status-bar{
+  position:relative;z-index:60;
+  height:38px;flex:0 0 38px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;
+  font-size:12px;font-weight:600;letter-spacing:.4px;
+  color:rgba(234,242,255,.85);
+  background:linear-gradient(180deg,rgba(5,7,13,.9),transparent);
+  pointer-events:none;
+}
+.status-bar .icons{display:flex;gap:6px;align-items:center;font-size:11px;opacity:.85}
+
+.viewport{position:relative;flex:1;overflow:hidden}
+
+/* Screens */
+.screen{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;
+  transform:translateY(18px) scale(.985);
+  transition:opacity .5s cubic-bezier(.2,.8,.2,1),
+             transform .5s cubic-bezier(.2,.8,.2,1),
+             visibility .5s;
+  overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{opacity:1;visibility:visible;transform:none}
+
+/* ============================================================
+   GLASS
+   ============================================================ */
+.glass{
+  background:linear-gradient(158deg,rgba(255,255,255,.10),rgba(255,255,255,.028));
+  backdrop-filter:blur(24px) saturate(165%);
+  -webkit-backdrop-filter:blur(24px) saturate(165%);
+  border:1px solid var(--stroke);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.17);
+}
+.glass-sm{
+  background:linear-gradient(158deg,rgba(255,255,255,.085),rgba(255,255,255,.02));
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid var(--stroke-2);
+  border-radius:var(--r-md);
+}
+
+/* ============================================================
+   TYPOGRAPHY / UTILITIES
+   ============================================================ */
+h1,h2,h3,h4{margin:0;font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.4px}
+p{margin:0;line-height:1.5}
+.muted{color:var(--muted)}
+.faint{color:var(--faint)}
+.tiny{font-size:11px;letter-spacing:.5px}
+.sm{font-size:13px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.pad{padding:0 20px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.grow{flex:1}
+.center{text-align:center}
+.hidden{display:none!important}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  border:none;cursor:pointer;font-family:'Inter',sans-serif;
+  font-size:15px;font-weight:600;letter-spacing:.2px;
+  padding:16px 22px;border-radius:16px;
+  color:#fff;background:rgba(255,255,255,.08);
+  border:1px solid var(--stroke);
+  transition:transform .18s ease,box-shadow .25s ease,background .25s ease;
+  width:100%;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{
+  background:linear-gradient(100deg,#0a84ff,#00e5ff);
+  border:none;color:#00131f;
+  box-shadow:0 12px 34px rgba(10,132,255,.45),0 0 0 1px rgba(0,229,255,.35) inset;
+  font-weight:700;
+}
+.btn.primary:active{box-shadow:0 6px 18px rgba(10,132,255,.5)}
+.btn.ghost{background:rgba(255,255,255,.05)}
+.btn.danger{background:linear-gradient(100deg,#ff2d55,#ff4d6d);border:none;font-weight:700}
+.btn.slim{padding:11px 16px;font-size:13px;border-radius:13px;width:auto}
+
+/* ============================================================
+   1 · SPLASH SCREEN
+   ============================================================ */
+#splash{
+  align-items:center;justify-content:center;
+  background:
+    radial-gradient(560px 460px at 50% 38%, rgba(10,132,255,.22), transparent 68%),
+    radial-gradient(400px 340px at 50% 80%, rgba(0,229,255,.10), transparent 70%),
+    #04060c;
+  overflow:hidden;
+}
+.splash-grid{
+  position:absolute;inset:-40%;
+  background-image:
+    linear-gradient(rgba(0,229,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.055) 1px,transparent 1px);
+  background-size:44px 44px;
+  transform:perspective(600px) rotateX(58deg);
+  animation:gridDrift 9s linear infinite;
+  opacity:.7;
+}
+@keyframes gridDrift{from{background-position:0 0}to{background-position:0 88px}}
+
+.splash-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+
+.logo-ring{
+  width:132px;height:132px;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 32% 26%,rgba(0,229,255,.30),rgba(10,132,255,.10) 60%,transparent 72%);
+  border:1px solid rgba(0,229,255,.28);
+  box-shadow:0 0 60px rgba(10,132,255,.42),inset 0 0 44px rgba(0,229,255,.16);
+  animation:logoPop .95s cubic-bezier(.2,1.2,.3,1) both, floaty 4s ease-in-out 1s infinite;
+}
+.logo-ring::before,.logo-ring::after{
+  content:'';position:absolute;inset:-14px;border-radius:50%;
+  border:1px solid rgba(0,229,255,.20);
+  animation:ripple 2.6s ease-out infinite;
+}
+.logo-ring::after{animation-delay:1.3s}
+@keyframes ripple{0%{transform:scale(.86);opacity:.85}100%{transform:scale(1.5);opacity:0}}
+@keyframes logoPop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+.logo-mark{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;
+  background:linear-gradient(120deg,#fff,#00e5ff 55%,#0a84ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-2px;
+}
+.brand{
+  margin-top:26px;font-family:'Space Grotesk',sans-serif;
+  font-size:25px;font-weight:700;letter-spacing:7px;
+  background:linear-gradient(100deg,#ffffff,#8fe6ff 50%,#0a84ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:fadeUp .8s .35s both;
+}
+.brand-sub{
+  margin-top:10px;font-size:12px;letter-spacing:3.4px;
+  color:rgba(0,229,255,.78);text-transform:uppercase;
+  animation:fadeUp .8s .55s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.splash-loader{
+  margin-top:44px;width:168px;height:4px;border-radius:99px;
+  background:rgba(255,255,255,.09);overflow:hidden;
+  animation:fadeUp .8s .7s both;
+}
+.splash-loader i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#0a84ff,#00e5ff);
+  box-shadow:0 0 16px rgba(0,229,255,.9);
+  animation:loadBar 3s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes loadBar{to{width:100%}}
+
+.splash-foot{
+  position:absolute;bottom:34px;left:0;right:0;text-align:center;
+  font-size:10.5px;letter-spacing:2.6px;color:rgba(255,255,255,.28);
+  animation:fadeUp 1s 1s both;
+}
+
+/* ============================================================
+   2 · ONBOARDING
+   ============================================================ */
+#onboard{padding:0;background:#04060c}
+.ob-slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  opacity:0;transition:opacity .7s ease;pointer-events:none;
+}
+.ob-slide.on{opacity:1;pointer-events:auto}
+.ob-slide img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:brightness(.55) saturate(1.15) contrast(1.05);
+  transform:scale(1.08);
+  transition:transform 7s linear;
+}
+.ob-slide.on img{transform:scale(1)}
+.ob-scrim{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(4,6,12,.86) 0%,rgba(4,6,12,.18) 34%,rgba(4,6,12,.72) 66%,#04060c 96%),
+    radial-gradient(520px 380px at 80% 12%, rgba(10,132,255,.28), transparent 70%);
+}
+.ob-content{
+  position:relative;z-index:2;padding:0 26px 34px;
+}
+.ob-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:99px;font-size:11px;font-weight:600;
+  letter-spacing:1.3px;text-transform:uppercase;
+  background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.32);
+  color:#8ff0ff;margin-bottom:18px;
+  backdrop-filter:blur(12px);
+}
+.ob-badge .dot{width:6px;height:6px;border-radius:50%;background:#00e5ff;box-shadow:0 0 10px #00e5ff;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.ob-title{font-size:30px;line-height:1.14;font-weight:700;letter-spacing:-1px}
+.ob-title span{
+  background:linear-gradient(100deg,#00e5ff,#0a84ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.ob-text{margin-top:14px;font-size:14.5px;line-height:1.62;color:rgba(234,242,255,.70);max-width:330px}
+
+.ob-footer{
+  position:absolute;z-index:5;left:0;right:0;bottom:0;
+  padding:0 26px 30px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.dots{display:flex;gap:7px}
+.dots i{
+  width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);
+  transition:all .4s cubic-bezier(.2,.8,.2,1);
+}
+.dots i.on{width:26px;background:linear-gradient(90deg,#0a84ff,#00e5ff);box-shadow:0 0 14px rgba(0,229,255,.75)}
+.skip{
+  background:none;border:none;color:rgba(234,242,255,.55);
+  font-size:13px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;
+  letter-spacing:.4px;padding:10px;
+}
+.ob-next{
+  width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(140deg,#0a84ff,#00e5ff);
+  color:#00131f;font-size:20px;font-weight:700;
+  display:grid;place-items:center;
+  box-shadow:0 14px 34px rgba(10,132,255,.55);
+  transition:transform .2s;
+}
+.ob-next:active{transform:scale(.92)}
+
+/* ============================================================
+   HEADERS
+   ============================================================ */
+.appbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;gap:13px;
+  padding:14px 20px 12px;
+  background:linear-gradient(180deg,rgba(5,7,13,.96),rgba(5,7,13,.55) 70%,transparent);
+  backdrop-filter:blur(14px);
+}
+.icon-btn{
+  width:40px;height:40px;flex:0 0 40px;border-radius:13px;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.07);border:1px solid var(--stroke-2);
+  color:var(--text);font-size:16px;
+  transition:background .2s,transform .15s;
+}
+.icon-btn:active{transform:scale(.92);background:rgba(255,255,255,.13)}
+.appbar h2{font-size:17px;font-weight:600}
+.appbar .sub{font-size:11.5px;color:var(--muted);letter-spacing:.3px}
+
+/* ============================================================
+   3 · HOME
+   ============================================================ */
+#home{padding-bottom:28px}
+
+.hero-map{
+  position:relative;height:196px;margin:0 16px;
+  border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid var(--stroke-2);
+  box-shadow:var(--shadow);
+}
+.hero-map .map-photo{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(1) brightness(.42) contrast(1.25);
+  opacity:.55;
+}
+.hero-map .map-tint{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(300px 200px at 30% 40%, rgba(10,132,255,.32), transparent 70%),
+    linear-gradient(160deg,rgba(5,7,13,.55),rgba(5,7,13,.88));
+}
+.hero-map svg{position:absolute;inset:0;width:100%;height:100%}
+
+.live-chip{
+  position:absolute;top:12px;left:12px;z-index:3;
+  display:flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:99px;
+  background:rgba(5,7,13,.62);border:1px solid rgba(0,229,255,.30);
+  backdrop-filter:blur(14px);
+  font-size:10.5px;font-weight:600;letter-spacing:1.1px;color:#8ff0ff;
+  text-transform:uppercase;
+}
+.live-chip .dot{width:6px;height:6px;border-radius:50%;background:#00e5ff;box-shadow:0 0 10px #00e5ff;animation:blink 1.4s infinite}
+.gps-chip{
+  position:absolute;top:12px;right:12px;z-index:3;
+  padding:7px 11px;border-radius:99px;font-size:10px;font-weight:600;
+  background:rgba(5,7,13,.62);border:1px solid rgba(255,255,255,.12);
+  color:rgba(234,242,255,.72);backdrop-filter:blur(14px);letter-spacing:.6px;
+}
+
+.search-box{
+  display:flex;align-items:center;gap:12px;
+  padding:17px 18px;cursor:pointer;
+  transition:transform .2s,box-shadow .25s;
+}
+.search-box:active{transform:scale(.985)}
+.search-box .pin{
+  width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(10,132,255,.34),rgba(0,229,255,.16));
+  border:1px solid rgba(0,229,255,.30);font-size:15px;
+}
+.search-box .q{font-size:14.5px;font-weight:600}
+.search-box .h{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;margin:24px 0 12px;
+}
+.section-title h3{font-size:14px;font-weight:600;letter-spacing:.2px}
+.section-title .lnk{font-size:12px;color:var(--blue-3);font-weight:600;cursor:pointer}
+
+.hscroll{
+  display:flex;gap:12px;overflow-x:auto;padding:0 20px 6px;
+  scrollbar-width:none;
+}
+.hscroll::-webkit-scrollbar{display:none}
+
+.landmark{
+  flex:0 0 132px;border-radius:18px;overflow:hidden;position:relative;
+  height:96px;cursor:pointer;border:1px solid var(--stroke-2);
+  transition:transform .2s,box-shadow .25s;
+}
+.landmark:active{transform:scale(.96)}
+.landmark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(1.2)}
+.landmark .ov{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 30%,rgba(5,7,13,.94));
+}
+.landmark .nm{
+  position:absolute;left:10px;right:10px;bottom:9px;
+  font-size:11.5px;font-weight:600;line-height:1.25;letter-spacing:.1px;
+}
+.landmark .eta{
+  position:absolute;top:8px;right:8px;font-size:9.5px;font-weight:700;
+  padding:4px 8px;border-radius:99px;background:rgba(0,229,255,.16);
+  border:1px solid rgba(0,229,255,.34);color:#8ff0ff;backdrop-filter:blur(8px);
+}
+
+.quick-route{
+  display:flex;align-items:center;gap:13px;padding:15px 16px;
+  cursor:pointer;transition:transform .18s;
+}
+.quick-route:active{transform:scale(.98)}
+.quick-route-wrap{overflow:hidden}
+.quick-route-head{display:flex;align-items:center;gap:13px}
+.quick-route-toggle{flex:1;min-width:0;display:flex;align-items:center;gap:13px;background:none;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer;padding:0}
+.quick-route-toggle .grow{min-width:0}
+.route-chevron{color:var(--blue-3);font-size:18px;transition:transform .25s ease}
+.quick-route-wrap.expanded .route-chevron{transform:rotate(180deg)}
+.route-details{max-height:0;overflow:hidden;padding:0 16px;transition:max-height .32s ease,padding .32s ease}
+.quick-route-wrap.expanded .route-details{max-height:100px;padding:0 16px 15px}
+.route-landmark{display:flex;align-items:center;gap:8px;padding:10px 0 0;border-top:1px solid var(--stroke-2);font-size:11.5px;color:var(--muted)}
+.route-landmark .pin-mark{color:#ff79c6;font-size:13px}
+.route-book{border:0;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.30);color:#8ff0ff;border-radius:8px;padding:7px 10px;font-size:9.5px;font-weight:700;letter-spacing:.8px;cursor:pointer}
+.qr-icon{
+  width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(10,132,255,.32),rgba(0,229,255,.12));
+  border:1px solid rgba(0,229,255,.26);font-size:17px;
+}
+.qr-t{font-size:13.5px;font-weight:600}
+.qr-s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.one-tap{
+  font-size:9.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  padding:5px 9px;border-radius:8px;
+  background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.30);color:#8ff0ff;
+}
+
+.form-wrap{padding:10px 22px 28px}
+.form-field{display:block;margin-top:14px}
+.form-field span{display:block;margin:0 0 7px 2px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.5px}
+.form-field input{width:100%;padding:14px 15px;border-radius:13px;border:1px solid var(--stroke);background:rgba(255,255,255,.055);color:var(--text);font:500 14px 'Inter',sans-serif;outline:none}
+.form-field input:focus{border-color:rgba(0,229,255,.65);box-shadow:0 0 0 3px rgba(0,229,255,.1)}
+.form-field input::placeholder{color:var(--faint)}
+.form-link{border:0;background:none;color:#8ff0ff;padding:10px 0;font:600 12px 'Inter',sans-serif;cursor:pointer}
+.form-note{font-size:12px;color:var(--muted);line-height:1.55}
+.auth-panel{margin:12px 20px 18px;padding:21px}
+.auth-panel h1{font-size:24px;line-height:1.2}
+.auth-panel .form-note{margin-top:8px}
+.auth-error{display:none;margin-top:14px;padding:12px 13px;border-radius:12px;background:rgba(255,77,109,.13);border:1px solid rgba(255,77,109,.42);color:#ff9daf;font-size:12px;line-height:1.45}
+.auth-error.show{display:block;animation:fadeIn .2s ease}
+.otp-input{font-size:23px!important;font-weight:700!important;letter-spacing:10px;text-align:center}
+.account-avatar{width:66px;height:66px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(10,132,255,.4),rgba(0,229,255,.16));border:1px solid rgba(0,229,255,.34);font-size:25px}
+.settings-row{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--stroke-2)}
+.settings-row:last-child{border-bottom:0}
+.settings-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.06);font-size:16px}
+.toggle-switch{width:42px;height:24px;border:0;border-radius:99px;background:rgba(255,255,255,.18);position:relative;cursor:pointer;transition:background .2s}
+.toggle-switch:after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle-switch.on{background:#0a84ff}
+.toggle-switch.on:after{transform:translateX(18px)}
+
+/* ============================================================
+   4 · BOOKING
+   ============================================================ */
+#booking{padding-bottom:34px}
+
+.route-card{padding:16px 16px 14px;margin:0 16px}
+.route-line{display:flex;gap:13px}
+.route-rail{display:flex;flex-direction:column;align-items:center;padding-top:6px}
+.rail-dot{width:11px;height:11px;border-radius:50%;border:2.5px solid #00e5ff;box-shadow:0 0 12px rgba(0,229,255,.8)}
+.rail-dot.dest{border-color:#0a84ff;background:#0a84ff;box-shadow:0 0 12px rgba(10,132,255,.9)}
+.rail-line{flex:1;width:1.5px;background:linear-gradient(180deg,rgba(0,229,255,.6),rgba(10,132,255,.28));margin:4px 0;min-height:26px}
+.route-fields{flex:1;display:flex;flex-direction:column;gap:10px}
+.field{
+  background:rgba(255,255,255,.045);border:1px solid var(--stroke-2);
+  border-radius:13px;padding:11px 13px;cursor:pointer;transition:border-color .25s,background .25s;
+}
+.field:active{border-color:rgba(0,229,255,.45);background:rgba(0,229,255,.06)}
+.field .lbl{font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);font-weight:700}
+.field .val{font-size:13.5px;font-weight:600;margin-top:3px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.field .val .edit{font-size:10.5px;color:var(--blue-3);font-weight:700}
+
+/* Vehicle models */
+.model{
+  display:flex;align-items:center;gap:13px;padding:14px 15px;cursor:pointer;
+  border:1px solid var(--stroke-2);border-radius:var(--r-md);
+  background:linear-gradient(158deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  transition:all .28s cubic-bezier(.2,.8,.2,1);
+  margin-bottom:10px;position:relative;overflow:hidden;
+}
+.model::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  border:1.5px solid transparent;transition:border-color .3s;
+  pointer-events:none;
+}
+.model.sel{
+  background:linear-gradient(158deg,rgba(10,132,255,.20),rgba(0,229,255,.06));
+  box-shadow:0 0 0 1px rgba(0,229,255,.34),0 14px 34px rgba(10,132,255,.26);
+  transform:translateX(3px);
+}
+.model.sel::after{border-color:rgba(0,229,255,.5)}
+.model .car-img{
+  width:64px;height:46px;flex:0 0 64px;border-radius:12px;overflow:hidden;
+  border:1px solid var(--stroke-2);
+}
+.model .car-img img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}
+.model .m-name{font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px}
+.model .m-meta{font-size:11.5px;color:var(--muted);margin-top:3px}
+.model .m-price{text-align:right}
+.model .m-price b{font-size:16px;font-family:'Space Grotesk',sans-serif;letter-spacing:-.4px}
+.model .m-price span{display:block;font-size:10px;color:var(--faint);margin-top:1px}
+.tag-mini{
+  font-size:9px;font-weight:700;letter-spacing:.6px;padding:3px 7px;border-radius:6px;
+  background:rgba(0,229,255,.14);border:1px solid rgba(0,229,255,.3);color:#8ff0ff;
+}
+
+/* Driver reliability */
+.reliability{padding:15px 16px;margin:0 16px}
+.rel-head{display:flex;align-items:center;gap:12px}
+.rel-avatar{
+  width:48px;height:48px;border-radius:15px;overflow:hidden;flex:0 0 48px;
+  border:1.5px solid rgba(0,229,255,.35);box-shadow:0 0 20px rgba(0,229,255,.22);
+}
+.rel-avatar img{width:100%;height:100%;object-fit:cover}
+.rel-name{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.verified{
+  width:15px;height:15px;border-radius:50%;display:inline-grid;place-items:center;
+  background:linear-gradient(140deg,#0a84ff,#00e5ff);font-size:9px;color:#00131f;font-weight:900;
+}
+.rel-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.rel-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{
+  text-align:center;padding:10px 4px;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1px solid var(--stroke-2);
+}
+.stat b{display:block;font-size:15px;font-family:'Space Grotesk',sans-serif;letter-spacing:-.3px}
+.stat span{display:block;font-size:9.5px;color:var(--faint);margin-top:3px;letter-spacing:.5px;text-transform:uppercase}
+.stat b.blue{color:#4dd2ff}
+
+/* Preference toggles */
+.pref{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  border-radius:14px;background:rgba(255,255,255,.04);
+  border:1px solid var(--stroke-2);margin-bottom:8px;
+  cursor:pointer;transition:all .25s;
+}
+.pref.on{background:rgba(0,229,255,.07);border-color:rgba(0,229,255,.30)}
+.pref .p-ico{font-size:15px;width:22px;text-align:center}
+.pref .p-t{font-size:13px;font-weight:600}
+.pref .p-s{font-size:10.5px;color:var(--muted);margin-top:1px}
+.switch{
+  width:44px;height:25px;flex:0 0 44px;border-radius:99px;position:relative;
+  background:rgba(255,255,255,.13);transition:background .3s;
+}
+.switch::after{
+  content:'';position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;
+  background:#fff;transition:transform .3s cubic-bezier(.3,1.4,.4,1);
+  box-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+.pref.on .switch{background:linear-gradient(90deg,#0a84ff,#00e5ff);box-shadow:0 0 16px rgba(0,229,255,.55)}
+.pref.on .switch::after{transform:translateX(19px)}
+
+/* Voice notes */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:12px;font-weight:600;padding:9px 13px;border-radius:11px;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid var(--stroke-2);
+  color:rgba(234,242,255,.80);transition:all .22s;
+}
+.chip:active{transform:scale(.94)}
+.chip.on{
+  background:linear-gradient(100deg,rgba(10,132,255,.30),rgba(0,229,255,.14));
+  border-color:rgba(0,229,255,.44);color:#c8f6ff;
+}
+.mic-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.mic-btn{
+  width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(140deg,#0a84ff,#00e5ff);color:#00131f;
+  display:grid;place-items:center;font-size:19px;
+  box-shadow:0 10px 28px rgba(10,132,255,.45);
+  transition:transform .18s;
+}
+.mic-btn:active{transform:scale(.92)}
+.mic-btn.rec{animation:pulseRec 1.1s infinite}
+@keyframes pulseRec{
+  0%{box-shadow:0 0 0 0 rgba(255,45,85,.55),0 10px 28px rgba(10,132,255,.45)}
+  70%{box-shadow:0 0 0 20px rgba(255,45,85,0),0 10px 28px rgba(10,132,255,.45)}
+  100%{box-shadow:0 0 0 0 rgba(255,45,85,0),0 10px 28px rgba(10,132,255,.45)}
+}
+.wave{display:flex;align-items:center;gap:3px;height:26px}
+.wave i{
+  width:3px;border-radius:99px;background:rgba(0,229,255,.35);height:6px;
+}
+.wave.play i{animation:waveAnim .9s ease-in-out infinite}
+@keyframes waveAnim{0%,100%{height:5px;background:rgba(0,229,255,.35)}50%{height:22px;background:#00e5ff}}
+
+/* ============================================================
+   5 · MATCHING
+   ============================================================ */
+#matching{
+  align-items:center;justify-content:center;
+  background:radial-gradient(500px 420px at 50% 42%, rgba(10,132,255,.18), transparent 70%),#04060c;
+}
+.radar{
+  width:210px;height:210px;border-radius:50%;position:relative;display:grid;place-items:center;
+  border:1px solid rgba(0,229,255,.18);
+  background:radial-gradient(circle,rgba(10,132,255,.14),transparent 68%);
+}
+.radar::before,.radar::after{
+  content:'';position:absolute;border-radius:50%;border:1px solid rgba(0,229,255,.22);
+  animation:radarPulse 2.4s ease-out infinite;
+}
+.radar::after{animation-delay:1.2s}
+@keyframes radarPulse{0%{width:70px;height:70px;opacity:.9}100%{width:210px;height:210px;opacity:0}}
+.radar .sweep{
+  position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(0,229,255,.42),transparent 28%);
+  animation:spin 1.9s linear infinite;
+  mask:radial-gradient(circle,transparent 32%,#000 34%);
+  -webkit-mask:radial-gradient(circle,transparent 32%,#000 34%);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.radar .core{
+  width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(140deg,#0a84ff,#00e5ff);
+  font-size:26px;color:#00131f;
+  box-shadow:0 0 44px rgba(0,229,255,.65);
+  animation:floaty 2.6s ease-in-out infinite;
+}
+.match-title{margin-top:38px;font-size:20px;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.match-sub{margin-top:8px;font-size:13px;color:var(--muted);text-align:center;max-width:270px;line-height:1.55}
+.dots-anim{display:inline-flex;gap:4px;margin-left:2px}
+.dots-anim i{width:4px;height:4px;border-radius:50%;background:#00e5ff;animation:dotBounce 1.2s infinite}
+.dots-anim i:nth-child(2){animation-delay:.2s}
+.dots-anim i:nth-child(3){animation-delay:.4s}
+@keyframes dotBounce{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+
+/* ============================================================
+   6 · TRIP (live map)
+   ============================================================ */
+#trip{background:#04060c;padding-bottom:0}
+
+.trip-map{
+  position:relative;height:298px;flex:0 0 298px;
+  overflow:hidden;border-bottom:1px solid var(--stroke-2);
+}
+.trip-map .map-photo{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(1) brightness(.35) contrast(1.3);opacity:.5;
+}
+.trip-map .map-tint{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(340px 240px at 22% 30%, rgba(10,132,255,.26), transparent 72%),
+    linear-gradient(180deg,rgba(4,6,12,.28),rgba(4,6,12,.9));
+}
+.trip-map svg{position:absolute;inset:0;width:100%;height:100%}
+.road{stroke:rgba(255,255,255,.065);stroke-width:11;fill:none;stroke-linecap:round}
+.road.thin{stroke-width:6;stroke:rgba(255,255,255,.045)}
+.block{fill:rgba(255,255,255,.028)}
+
+#routeBase{stroke:rgba(0,229,255,.16);stroke-width:7;fill:none;stroke-linecap:round}
+#routeTrail{
+  stroke:url(#routeGrad);stroke-width:5;fill:none;stroke-linecap:round;
+  filter:url(#glowF);
+  transition:stroke-dashoffset .18s linear;
+}
+.pin-c{fill:#00e5ff;filter:url(#glowF)}
+#carDot{fill:#fff;filter:url(#glowF)}
+.car-halo{fill:rgba(0,229,255,.18);animation:haloPulse 1.8s infinite}
+@keyframes haloPulse{0%,100%{r:11;opacity:.5}50%{r:19;opacity:.12}}
+
+.trip-top{
+  position:absolute;top:0;left:0;right:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;
+}
+.rec-pill{
+  display:none;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:1px;
+  background:rgba(255,45,85,.16);border:1px solid rgba(255,45,85,.5);color:#ff9db0;
+  backdrop-filter:blur(14px);
+}
+.rec-pill.on{display:flex}
+.rec-pill .d{width:7px;height:7px;border-radius:50%;background:#ff2d55;animation:blink 1s infinite}
+.sos-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,45,85,.55);
+  background:rgba(255,45,85,.20);backdrop-filter:blur(14px);
+  color:#ff8fa3;font-size:10px;font-weight:800;letter-spacing:.6px;cursor:pointer;
+  display:grid;place-items:center;
+  box-shadow:0 0 22px rgba(255,45,85,.32);
+  transition:transform .18s;
+}
+.sos-btn:active{transform:scale(.9)}
+
+.trip-sheet{
+  flex:1;margin-top:-26px;position:relative;z-index:25;
+  border-radius:28px 28px 0 0;
+  padding:18px 18px 26px;
+  background:linear-gradient(180deg,rgba(12,17,28,.94),rgba(5,7,13,.99));
+  backdrop-filter:blur(26px) saturate(160%);
+  border-top:1px solid var(--stroke);
+  box-shadow:0 -22px 54px rgba(0,0,0,.65);
+}
+.grabber{width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,.18);margin:0 auto 16px}
+
+.trip-progress{display:flex;align-items:center;gap:12px}
+.tp-bar{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.tp-bar i{
+  display:block;height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,#0a84ff,#00e5ff);
+  box-shadow:0 0 14px rgba(0,229,255,.8);
+  transition:width .3s linear;
+}
+.tp-meta{display:flex;justify-content:space-between;margin-top:9px;font-size:11px;color:var(--muted)}
+
+.driver-row{display:flex;align-items:center;gap:13px;margin-top:16px}
+.d-avatar{
+  width:52px;height:52px;flex:0 0 52px;border-radius:16px;overflow:hidden;
+  border:1.5px solid rgba(0,229,255,.35);box-shadow:0 0 22px rgba(0,229,255,.20);
+}
+.d-avatar img{width:100%;height:100%;object-fit:cover}
+.plate{
+  font-size:11px;font-weight:800;letter-spacing:1.1px;padding:5px 9px;border-radius:8px;
+  background:rgba(255,255,255,.09);border:1px solid var(--stroke);font-family:'Space Grotesk',sans-serif;
+}
+.safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.safe-btn{
+  padding:13px 6px;border-radius:14px;cursor:pointer;text-align:center;
+  background:rgba(255,255,255,.045);border:1px solid var(--stroke-2);
+  transition:all .25s;
+}
+.safe-btn:active{transform:scale(.95)}
+.safe-btn.on{
+  background:linear-gradient(158deg,rgba(10,132,255,.26),rgba(0,229,255,.10));
+  border-color:rgba(0,229,255,.42);box-shadow:0 0 22px rgba(10,132,255,.22);
+}
+.safe-btn .si{font-size:17px}
+.safe-btn .st{font-size:9.5px;font-weight:700;margin-top:6px;letter-spacing:.5px;color:rgba(234,242,255,.78)}
+.safe-btn.on .st{color:#c8f6ff}
+
+/* ============================================================
+   7 · RECEIPT
+   ============================================================ */
+#receipt{padding-bottom:34px}
+.receipt-hero{
+  margin:8px 16px 0;padding:26px 20px 22px;text-align:center;position:relative;overflow:hidden;
+}
+.receipt-hero::before{
+  content:'';position:absolute;top:-70px;left:50%;transform:translateX(-50%);
+  width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,255,.24),transparent 68%);
+  animation:floaty 5s ease-in-out infinite;
+}
+.check-circle{
+  width:66px;height:66px;border-radius:50%;margin:0 auto 16px;position:relative;
+  display:grid;place-items:center;font-size:28px;color:#00131f;font-weight:900;
+  background:linear-gradient(140deg,#0a84ff,#00e5ff);
+  box-shadow:0 0 44px rgba(0,229,255,.55);
+  animation:popIn .55s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes popIn{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.fare-big{
+  font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:700;letter-spacing:-1.6px;
+  background:linear-gradient(100deg,#fff,#8fe6ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.line-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 0;font-size:13px;border-bottom:1px dashed rgba(255,255,255,.07);
+}
+.line-item:last-child{border-bottom:none}
+.line-item .k{color:var(--muted)}
+.line-item .v{font-weight:600}
+
+/* Wallet change card */
+.wallet-card{
+  margin:14px 16px 0;padding:16px;
+  background:linear-gradient(158deg,rgba(0,229,255,.13),rgba(10,132,255,.05));
+  border:1px solid rgba(0,229,255,.28);border-radius:var(--r-lg);
+  backdrop-filter:blur(22px);
+  box-shadow:0 18px 44px rgba(10,132,255,.16);
+}
+.wallet-bal{
+  font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:-1px;
+  color:#8ff0ff;
+}
+
+/* Coins / streak */
+.coin-card{margin:14px 16px 0;padding:16px}
+.coin-badge{
+  width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#ffcf5c,#ff9f1c);color:#3a2600;font-size:19px;font-weight:800;
+  box-shadow:0 0 26px rgba(255,207,92,.42);
+}
+.streak-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:12px}
+.streak-bar i{
+  display:block;height:100%;border-radius:99px;width:0;
+  background:linear-gradient(90deg,#0a84ff,#00e5ff);
+  box-shadow:0 0 16px rgba(0,229,255,.75);
+  transition:width 1.1s cubic-bezier(.2,.8,.2,1);
+}
+.streak-nodes{display:flex;justify-content:space-between;margin-top:9px}
+.snode{
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-size:9.5px;font-weight:800;
+  background:rgba(255,255,255,.07);border:1px solid var(--stroke-2);color:var(--faint);
+}
+.snode.done{background:linear-gradient(140deg,#0a84ff,#00e5ff);color:#00131f;border:none;box-shadow:0 0 16px rgba(0,229,255,.55)}
+
+/* ============================================================
+   8 · FEEDBACK
+   ============================================================ */
+#feedback{padding-bottom:34px}
+.stars{display:flex;justify-content:center;gap:10px;margin:20px 0 6px}
+.star{
+  font-size:32px;color:rgba(255,255,255,.16);cursor:pointer;transition:all .22s;
+  line-height:1;
+}
+.star.on{color:#ffcf5c;text-shadow:0 0 22px rgba(255,207,92,.75);transform:scale(1.12)}
+.tag-group{margin-top:16px}
+.tag-group .tg-title{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:10px}
+.fb-chip{
+  font-size:12.5px;font-weight:600;padding:11px 14px;border-radius:12px;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid var(--stroke-2);
+  color:rgba(234,242,255,.82);transition:all .22s;display:inline-flex;align-items:center;gap:7px;
+}
+.fb-chip:active{transform:scale(.94)}
+.fb-chip.pos.on{background:rgba(34,224,161,.14);border-color:rgba(34,224,161,.5);color:#8bf5d2}
+.fb-chip.con.on{background:rgba(255,207,92,.13);border-color:rgba(255,207,92,.45);color:#ffdf9c}
+
+/* ============================================================
+   9 · SAVE ROUTE / DONE
+   ============================================================ */
+#saveRoute{
+  align-items:center;justify-content:center;padding:30px 24px;
+  background:
+    radial-gradient(520px 420px at 50% 34%, rgba(10,132,255,.20), transparent 70%),
+    #04060c;
+}
+.route-widget-card{
+  width:100%;padding:20px;text-align:left;position:relative;overflow:hidden;
+}
+.route-widget-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,rgba(0,229,255,.10),transparent 60%);
+  pointer-events:none;
+}
+
+/* ============================================================
+   ALERTS / TOASTS / OVERLAYS
+   ============================================================ */
+.overlay{
+  position:absolute;inset:0;z-index:200;
+  display:none;align-items:center;justify-content:center;padding:26px;
+  background:rgba(3,5,10,.72);
+  backdrop-filter:blur(9px);
+  animation:fadeIn .3s;
+}
+.overlay.show{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.alert-card{
+  width:100%;padding:24px 22px;text-align:center;
+  animation:popIn .38s cubic-bezier(.2,1.3,.4,1) both;
+}
+.alert-ico{
+  width:60px;height:60px;border-radius:50%;margin:0 auto 16px;
+  display:grid;place-items:center;font-size:26px;
+  background:rgba(255,207,92,.14);border:1px solid rgba(255,207,92,.42);
+  box-shadow:0 0 34px rgba(255,207,92,.28);
+  animation:floaty 2.4s ease-in-out infinite;
+}
+.alert-card h3{font-size:19px;margin-bottom:9px}
+.alert-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+
+.toast{
+  position:absolute;left:16px;right:16px;bottom:28px;z-index:300;
+  padding:14px 16px;border-radius:16px;
+  display:flex;align-items:center;gap:11px;
+  background:rgba(10,17,28,.94);
+  border:1px solid rgba(0,229,255,.30);
+  backdrop-filter:blur(20px);
+  box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 30px rgba(10,132,255,.20);
+  font-size:12.5px;font-weight:600;
+  transform:translateY(140%);opacity:0;
+  transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .35s;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast .ti{font-size:16px}
+
+/* ============================================================
+   MISC ANIMATION HELPERS
+   ============================================================ */
+@keyframes shimmer{0%{background-position:-220% 0}100%{background-position:220% 0}}
+.fade-in{animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}
+.d4{animation-delay:.24s}.d5{animation-delay:.30s}.d6{animation-delay:.36s}
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span id="clock">9:41</span>
+    <span class="icons">▮▮▮&nbsp;&nbsp;5G&nbsp;&nbsp;🔋</span>
+  </div>
+
+  <div class="viewport">
+
+    <!-- ==========================================================
+         1 · SPLASH
+         ========================================================== -->
+    <section class="screen active" id="splash">
+      <div class="splash-grid"></div>
+      <div class="splash-inner">
+        <div class="logo-ring">
+          <div class="logo-mark">VJ</div>
+        </div>
+        <div class="brand">VIN-JEA</div>
+        <div class="brand-sub">Ride · Aba · Abia State</div>
+        <div class="splash-loader"><i></i></div>
+      </div>
+      <div class="splash-foot">SAFE · SMART · LOCAL</div>
+    </section>
+
+    <!-- ==========================================================
+         2 · ONBOARDING
+         ========================================================== -->
+    <section class="screen" id="onboard">
+
+      <div class="ob-slide on" data-slide="0">
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=80" alt="Aba city street">
+        <div class="ob-scrim"></div>
+        <div class="ob-content">
+          <div class="ob-badge"><span class="dot"></span> Landmark Pickup</div>
+          <h1 class="ob-title">Know your <span>landmark.</span><br>Know your fare.</h1>
+          <p class="ob-text">Ariaria Gate 2, Aba Tower, Ogbor Hill Junction — pin the exact spot you're standing and lock your price before you ride.</p>
+        </div>
+      </div>
+
+      <div class="ob-slide" data-slide="1">
+        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80" alt="Night drive">
+        <div class="ob-scrim"></div>
+        <div class="ob-content">
+          <div class="ob-badge"><span class="dot"></span> Live Safety</div>
+          <h1 class="ob-title">Ride safe.<br><span>Stay connected.</span></h1>
+          <p class="ob-text">Live GPS track, route-deviation check-ins, encrypted audio recording and a one-tap WhatsApp link for your family.</p>
+        </div>
+      </div>
+
+      <div class="ob-slide" data-slide="2">
+        <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=900&q=80" alt="Car on road">
+        <div class="ob-scrim"></div>
+        <div class="ob-content">
+          <div class="ob-badge"><span class="dot"></span> Rewards</div>
+          <h1 class="ob-title">Pay smart.<br><span>Earn RideCoins.</span></h1>
+          <p class="ob-text">No-change? The driver sends your balance straight to your wallet. Plus RideCoins and streaks on every trip.</p>
+        </div>
+      </div>
+
+      <div class="ob-footer">
+        <button class="skip" onclick="skipOnboarding()">Skip</button>
+        <div class="dots" id="obDots">
+          <i class="on"></i><i></i><i></i>
+        </div>
+        <button class="ob-next" onclick="nextSlide(true)">→</button>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         3 · HOME
+         ========================================================== -->
+    <section class="screen" id="home">
+
+      <div class="appbar">
+        <button type="button" class="icon-btn" aria-label="Profile and settings" onclick="go('profile')" style="background:linear-gradient(140deg,rgba(10,132,255,.3),rgba(0,229,255,.12));border-color:rgba(0,229,255,.3)">
+          <span style="font-size:15px">👤</span>
+        </button>
+        <div class="grow">
+          <h2 id="greeting">Good evening, Chidi</h2>
+          <div class="sub">📍 Aba, Abia State</div>
+        </div>
+        <div class="icon-btn" onclick="toast('🔔','No new notifications')">🔔</div>
+      </div>
+
+      <!-- Live map preview -->
+      <div class="hero-map fade-in d1">
+        <img class="map-photo" src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=60" alt="map">
+        <div class="map-tint"></div>
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#0a84ff"/>
+            </linearGradient>
+            <filter id="hgF"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path class="road" d="M-10 55 H410"/>
+          <path class="road" d="M-10 140 H410"/>
+          <path class="road thin" d="M95 -10 V210"/>
+          <path class="road thin" d="M255 -10 V210"/>
+          <path d="M60 170 C 110 160, 130 120, 180 108 S 260 70, 310 44 S 350 30 372 24"
+                stroke="url(#hg)" stroke-width="3.6" fill="none" stroke-linecap="round"
+                stroke-dasharray="7 7" filter="url(#hgF)">
+            <animate attributeName="stroke-dashoffset" from="0" to="-56" dur="1.7s" repeatCount="indefinite"/>
+          </path>
+          <circle cx="60" cy="170" r="5" fill="#00e5ff" filter="url(#hgF)"/>
+          <circle cx="60" cy="170" r="11" fill="rgba(0,229,255,.20)">
+            <animate attributeName="r" values="7;17;7" dur="2.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="372" cy="24" r="5" fill="#0a84ff" filter="url(#hgF)"/>
+          <circle cx="372" cy="24" r="11" fill="rgba(10,132,255,.22)">
+            <animate attributeName="r" values="7;17;7" dur="2.2s" begin="1.1s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+        <div class="live-chip"><span class="dot"></span> Live GPS</div>
+        <div class="gps-chip">◎ 4 m accuracy</div>
+      </div>
+
+      <!-- Search -->
+      <div class="pad mt16 fade-in d2">
+        <div class="glass search-box" onclick="go('booking')">
+          <div class="pin">🔍</div>
+          <div class="grow">
+            <div class="q">Where to?</div>
+            <div class="h">Try “Ariaria Market” or “Aba Tower”</div>
+          </div>
+          <div style="font-size:18px;color:var(--faint)">›</div>
+        </div>
+      </div>
+
+      <!-- Landmark pins -->
+      <div class="section-title fade-in d3">
+        <h3>Landmark Pickup Pins</h3>
+        <span class="lnk">See all</span>
+      </div>
+      <div class="hscroll fade-in d3">
+        <div class="landmark" onclick="setPickup('Ariaria Intl. Market, Gate 2')">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=500&q=70" alt="Ariaria Market">
+          <div class="ov"></div><div class="eta">3 min</div>
+          <div class="nm">Ariaria Intl.<br>Market · Gate 2</div>
+        </div>
+        <div class="landmark" onclick="setPickup('Aba Tower, Asa Road')">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=500&q=70" alt="Aba Tower">
+          <div class="ov"></div><div class="eta">5 min</div>
+          <div class="nm">Aba Tower<br>Asa Road</div>
+        </div>
+        <div class="landmark" onclick="setPickup('Ogbor Hill Junction')">
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=500&q=70" alt="Ogbor Hill">
+          <div class="ov"></div><div class="eta">4 min</div>
+          <div class="nm">Ogbor Hill<br>Junction</div>
+        </div>
+        <div class="landmark" onclick="setPickup('Cemetery Road, Aba')">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=500&q=70" alt="Cemetery Road">
+          <div class="ov"></div><div class="eta">7 min</div>
+          <div class="nm">Cemetery Road<br>Aba</div>
+        </div>
+      </div>
+
+      <!-- Saved 1-tap routes -->
+      <div class="section-title fade-in d4">
+        <h3>Saved 1-Tap Routes</h3>
+        <span class="lnk" onclick="go('booking')">+ Add</span>
+      </div>
+      <div class="pad fade-in d4" style="display:flex;flex-direction:column;gap:10px">
+        <div class="glass-sm quick-route-wrap">
+          <div class="quick-route">
+            <button class="quick-route-toggle" type="button" aria-expanded="false" onclick="toggleSavedRoute(this)">
+              <span class="qr-icon">💼</span>
+              <span class="grow">
+                <span class="qr-t" style="display:block">Work · Aba Town Hall</span>
+                <span class="qr-s" style="display:block">Asa Road · ₦2,980 · 14 min</span>
+              </span>
+              <span class="route-chevron">⌄</span>
+            </button>
+            <button class="route-book" type="button" onclick="quickBook('Ariaria Intl. Market, Gate 2','Aba Town Hall, Asa Road')">1-Tap</button>
+          </div>
+          <div class="route-details">
+            <div class="route-landmark"><span class="pin-mark">📍</span><span>Pickup · Ariaria Intl. Market, Gate 2</span></div>
+            <div class="route-landmark"><span class="pin-mark">📍</span><span>Drop-off · Aba Town Hall, Asa Road</span></div>
+          </div>
+        </div>
+        <div class="glass-sm quick-route-wrap">
+          <div class="quick-route">
+            <button class="quick-route-toggle" type="button" aria-expanded="false" onclick="toggleSavedRoute(this)">
+              <span class="qr-icon">🏠</span>
+              <span class="grow">
+                <span class="qr-t" style="display:block">Home · Ogbor Hill</span>
+                <span class="qr-s" style="display:block">Junction Rd · ₦2,500 · 11 min</span>
+              </span>
+              <span class="route-chevron">⌄</span>
+            </button>
+            <button class="route-book" type="button" onclick="quickBook('Aba Tower, Asa Road','Ogbor Hill Junction')">1-Tap</button>
+          </div>
+          <div class="route-details">
+            <div class="route-landmark"><span class="pin-mark">📍</span><span>Pickup · Aba Tower, Asa Road</span></div>
+            <div class="route-landmark"><span class="pin-mark">📍</span><span>Drop-off · Ogbor Hill Junction</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad mt20 fade-in d5">
+        <div class="glass" style="padding:15px 16px;display:flex;align-items:center;gap:12px">
+          <div class="coin-badge">₦</div>
+          <div class="grow">
+            <div style="font-size:12.5px;font-weight:700">RideCoins balance</div>
+            <div class="sm muted" style="margin-top:2px">Earn 10 RideCoins on every ₦2,500–₦3,499 trip</div>
+          </div>
+          <div style="font-family:'Space Grotesk';font-size:20px;font-weight:700;color:#ffcf5c" id="homeCoins">0</div>
+        </div>
+      </div>
+
+      <div style="height:20px"></div>
+    </section>
+
+    <!-- ==========================================================
+         PROFILE & ACCOUNT ACCESS
+         ========================================================== -->
+    <section class="screen" id="profile">
+      <div class="appbar">
+        <div class="icon-btn" onclick="go('home')">←</div>
+        <div class="grow"><h2>Profile & settings</h2><div class="sub">Manage your Vin-Jea account</div></div>
+      </div>
+      <div class="glass auth-panel">
+        <div class="row">
+          <div class="account-avatar">👤</div>
+          <div class="grow"><h3 id="profileName">Chidi Okafor</h3><div class="sm muted mt8" id="profileEmail">Not signed in</div></div>
+        </div>
+        <div class="row mt16">
+          <button class="btn primary slim grow" onclick="go('signup')">Create account</button>
+          <button class="btn ghost slim grow" onclick="go('login')">Log in</button>
+        </div>
+      </div>
+      <form class="glass auth-panel" onsubmit="saveProfile(event)">
+        <h3>Personal details</h3>
+        <label class="form-field"><span>Full name</span><input id="profileNameInput" type="text" autocomplete="name" required></label>
+        <label class="form-field"><span>Email address</span><input id="profileEmailInput" type="email" autocomplete="email" required></label>
+        <label class="form-field"><span>Phone number</span><input id="profilePhoneInput" type="tel" autocomplete="tel" placeholder="+234 800 000 0000"></label>
+        <button class="btn primary slim mt16" type="submit">Save changes</button>
+      </form>
+      <div class="glass auth-panel">
+        <h3>Preferences</h3>
+        <div class="settings-row">
+          <div class="settings-icon">🔔</div><div class="grow"><div class="sm" style="font-weight:600">Ride notifications</div><div class="tiny muted mt8">Updates about your rides</div></div>
+          <button type="button" class="toggle-switch on" aria-label="Toggle ride notifications" aria-pressed="true" onclick="toggleSetting(this)"></button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-icon">📍</div><div class="grow"><div class="sm" style="font-weight:600">Landmark suggestions</div><div class="tiny muted mt8">Show nearby pickup landmarks</div></div>
+          <button type="button" class="toggle-switch on" aria-label="Toggle landmark suggestions" aria-pressed="true" onclick="toggleSetting(this)"></button>
+        </div>
+      </div>
+      <div class="pad"><button class="btn ghost" onclick="signOut()">Sign out / switch account</button></div>
+      <div style="height:24px"></div>
+    </section>
+
+    <section class="screen" id="signup">
+      <div class="appbar"><div class="icon-btn" onclick="go('profile')">←</div><div class="grow"><h2>Create your account</h2><div class="sub">Join Vin-Jea Ride</div></div></div>
+      <form class="glass auth-panel" onsubmit="createAccount(event)">
+        <h1>Ride with confidence.</h1><p class="form-note">Create an account to save your details and favorite routes.</p>
+        <label class="form-field"><span>Full name</span><input id="signupName" type="text" autocomplete="name" placeholder="Your name" required></label>
+        <label class="form-field"><span>Email address</span><input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="form-field"><span>Phone number</span><input id="signupPhone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" required></label>
+        <label class="form-field"><span>Password</span><input type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+        <button class="btn primary mt20" type="submit">Create account</button>
+        <p class="form-note center mt16">Already have an account? <button class="form-link" type="button" onclick="go('login')">Log in</button></p>
+      </form>
+    </section>
+
+    <section class="screen" id="login">
+      <div class="appbar"><div class="icon-btn" onclick="go('profile')">←</div><div class="grow"><h2>Welcome back</h2><div class="sub">Log in to your account</div></div></div>
+      <form class="glass auth-panel" onsubmit="loginAccount(event)">
+        <h1>Good to see you.</h1><p class="form-note">Enter your email and password to continue.</p>
+        <label class="form-field"><span>Email address</span><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="form-field"><span>Password</span><input type="password" autocomplete="current-password" placeholder="Your password" required></label>
+        <div class="center"><button class="form-link" type="button" onclick="go('forgotPassword')">Forgot password?</button></div>
+        <button class="btn primary mt12" type="submit">Log in</button>
+        <p class="form-note center mt16">New to Vin-Jea? <button class="form-link" type="button" onclick="go('signup')">Create an account</button></p>
+      </form>
+    </section>
+
+    <section class="screen" id="forgotPassword">
+      <div class="appbar"><div class="icon-btn" onclick="go('login')">←</div><div class="grow"><h2>Reset password</h2><div class="sub">Recover your account</div></div></div>
+      <form class="glass auth-panel" onsubmit="sendResetCode(event)">
+        <h1>Forgot your password?</h1><p class="form-note">Enter the email address linked to your account. We’ll send you a verification code.</p>
+        <label class="form-field"><span>Email address</span><input id="resetEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <button class="btn primary mt20" type="submit">Send verification code</button>
+      </form>
+    </section>
+
+    <section class="screen" id="verifyOtp">
+      <div class="appbar"><div class="icon-btn" onclick="go('forgotPassword')">←</div><div class="grow"><h2>Verify your email</h2><div class="sub">Password recovery</div></div></div>
+      <form class="glass auth-panel" onsubmit="verifyResetCode(event)">
+        <h1>Enter the 6-digit code</h1><p class="form-note">We sent a code to <strong id="otpDestination">your email</strong>. For this demo, use <strong>123456</strong>.</p>
+        <div class="auth-error" id="otpError" role="alert"></div>
+        <label class="form-field"><span>Verification code</span><input class="otp-input" id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" required></label>
+        <p class="form-note mt12" id="otpExpiry">Code expires in 60 seconds.</p>
+        <button class="btn primary mt20" type="submit">Verify code</button>
+        <div class="center mt8"><button class="form-link" type="button" onclick="resendResetCode()">Resend code</button></div>
+      </form>
+    </section>
+
+    <section class="screen" id="newPassword">
+      <div class="appbar"><div class="icon-btn" onclick="go('verifyOtp')">←</div><div class="grow"><h2>Create new password</h2><div class="sub">Choose a strong password</div></div></div>
+      <form class="glass auth-panel" onsubmit="updatePassword(event)">
+        <h1>Almost there.</h1><p class="form-note">Create a new password for your account.</p>
+        <label class="form-field"><span>New password</span><input id="newPasswordValue" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+        <label class="form-field"><span>Confirm new password</span><input id="confirmPasswordValue" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter your password" required></label>
+        <div class="auth-error" id="passwordError" role="alert"></div>
+        <button class="btn primary mt20" type="submit">Reset password</button>
+      </form>
+    </section>
+
+    <section class="screen" id="resetSuccess" style="align-items:center;justify-content:center;padding:28px 22px">
+      <div class="glass auth-panel center" style="width:100%;margin:0">
+        <div class="check-circle">✓</div><h1>Password reset complete</h1>
+        <p class="form-note mt12">Your password has been updated. You can now log in with your new password.</p>
+        <button class="btn primary mt20" onclick="go('login')">Back to log in</button>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         4 · BOOKING
+         ========================================================== -->
+    <section class="screen" id="booking">
+
+      <div class="appbar">
+        <div class="icon-btn" onclick="go('home')">←</div>
+        <div class="grow">
+          <h2>Book a Vin-Jea</h2>
+          <div class="sub">Aba · Abia State</div>
+        </div>
+        <div class="icon-btn" onclick="toast('🕒','Schedule for later')">🕒</div>
+      </div>
+
+      <!-- Route -->
+      <div class="glass route-card fade-in d1">
+        <div class="route-line">
+          <div class="route-rail">
+            <div class="rail-dot"></div>
+            <div class="rail-line"></div>
+            <div class="rail-dot dest"></div>
+          </div>
+          <div class="route-fields">
+            <div class="field" onclick="cyclePickup()">
+              <div class="lbl">Pickup landmark</div>
+              <div class="val"><span id="pickupVal">Ariaria Intl. Market, Gate 2</span><span class="edit">CHANGE</span></div>
+            </div>
+            <div class="field" onclick="toast('📍','Destination picker — demo')">
+              <div class="lbl">Destination</div>
+              <div class="val"><span id="destVal">Aba Town Hall, Asa Road</span><span class="edit">EDIT</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="row between mt12" style="padding-top:12px;border-top:1px dashed rgba(255,255,255,.08)">
+          <div class="row" style="gap:7px">
+            <span style="width:6px;height:6px;border-radius:50%;background:#00e5ff;box-shadow:0 0 10px #00e5ff;animation:blink 1.4s infinite"></span>
+            <span class="tiny" style="color:#8ff0ff;font-weight:700;letter-spacing:.8px">LIVE GPS TRACK ACTIVE</span>
+          </div>
+          <span class="tiny faint">14 min · 6.2 km</span>
+        </div>
+      </div>
+
+      <!-- Vehicle models -->
+      <div class="section-title fade-in d2"><h3>Choose your ride</h3><span class="lnk">Now</span></div>
+      <div class="pad fade-in d2">
+
+        <div class="model" data-model="Go" data-price="2500" onclick="selectModel(this)">
+          <div class="car-img"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=300&q=70" alt="Go"></div>
+          <div class="grow">
+            <div class="m-name">Vin-Jea Go <span class="tag-mini">ECON</span></div>
+            <div class="m-meta">4 seats · 3 min away · AC</div>
+          </div>
+          <div class="m-price"><b>₦2,500</b><span>est. fare</span></div>
+        </div>
+
+        <div class="model sel" data-model="Comfort" data-price="2980" onclick="selectModel(this)">
+          <div class="car-img"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=300&q=70" alt="Comfort"></div>
+          <div class="grow">
+            <div class="m-name">Vin-Jea Comfort <span class="tag-mini">POPULAR</span></div>
+            <div class="m-meta">4 seats · 5 min away · AC + charger</div>
+          </div>
+          <div class="m-price"><b>₦2,980</b><span>est. fare</span></div>
+        </div>
+
+        <div class="model" data-model="XL" data-price="3499" onclick="selectModel(this)">
+          <div class="car-img"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=300&q=70" alt="XL"></div>
+          <div class="grow">
+            <div class="m-name">Vin-Jea XL <span class="tag-mini">GROUP</span></div>
+            <div class="m-meta">6 seats · 8 min away · big trunk</div>
+          </div>
+          <div class="m-price"><b>₦3,499</b><span>est. fare</span></div>
+        </div>
+      </div>
+
+      <!-- Driver reliability transparency -->
+      <div class="section-title fade-in d3"><h3>Driver reliability</h3><span class="lnk">Details</span></div>
+      <div class="glass reliability fade-in d3">
+        <div class="rel-head">
+          <div class="rel-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Driver"></div>
+          <div class="grow">
+            <div class="rel-name">Emeka O. <span class="verified">✓</span></div>
+            <div class="rel-sub">Toyota Corolla · Silver · ABJ-472-XA</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-family:'Space Grotesk';font-size:17px;font-weight:700">4.9 ★</div>
+            <div class="tiny faint">1,284 trips</div>
+          </div>
+        </div>
+        <div class="rel-stats">
+          <div class="stat"><b class="blue">98%</b><span>On-time</span></div>
+          <div class="stat"><b>0</b><span>Safety flags</span></div>
+          <div class="stat"><b class="blue">3 yr</b><span>On Vin-Jea</span></div>
+        </div>
+      </div>
+
+      <!-- Ride preferences -->
+      <div class="section-title fade-in d4"><h3>Ride preferences</h3><span class="lnk">Pre-set</span></div>
+      <div class="pad fade-in d4">
+        <div class="pref" onclick="togglePref(this)">
+          <div class="p-ico">🤫</div>
+          <div class="grow"><div class="p-t">Quiet Mode</div><div class="p-s">No small talk — just the ride</div></div>
+          <div class="switch"></div>
+        </div>
+        <div class="pref on" onclick="togglePref(this)">
+          <div class="p-ico">❄️</div>
+          <div class="grow"><div class="p-t">AC On</div><div class="p-s">Cool cabin for the whole trip</div></div>
+          <div class="switch"></div>
+        </div>
+        <div class="pref" onclick="togglePref(this)">
+          <div class="p-ico">🧳</div>
+          <div class="grow"><div class="p-t">Trunk Space Needed</div><div class="p-s">Tell the driver to clear the boot</div></div>
+          <div class="switch"></div>
+        </div>
+        <div class="pref" onclick="togglePref(this)">
+          <div class="p-ico">🎵</div>
+          <div class="grow"><div class="p-t">No Music / Preferred Radio</div><div class="p-s">Silence or your station of choice</div></div>
+          <div class="switch"></div>
+        </div>
+      </div>
+
+      <!-- Voice notes -->
+      <div class="section-title fade-in d5"><h3>Voice note &amp; quick presets</h3></div>
+      <div class="pad fade-in d5">
+        <div class="chips">
+          <div class="chip" onclick="tapChip(this,'I am at the gate, please come in')">I'm at the gate</div>
+          <div class="chip" onclick="tapChip(this,'Please wait 2 minutes')">Wait 2 mins</div>
+          <div class="chip" onclick="tapChip(this,'Call me when you are close')">Call when close</div>
+          <div class="chip" onclick="tapChip(this,'I am by the blue kiosk')">By the blue kiosk</div>
+        </div>
+        <div class="mic-row">
+          <button class="mic-btn" id="micBtn" onclick="toggleMic()">🎙</button>
+          <div class="grow">
+            <div style="font-size:12.5px;font-weight:600" id="micLabel">Hold to record a voice note</div>
+            <div class="wave" id="wave" style="margin-top:6px">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad mt24 fade-in d6">
+        <button class="btn primary" onclick="confirmRide()">
+          Confirm Vin-Jea Comfort · ₦2,980
+        </button>
+        <p class="tiny center faint mt12">Fare locked. No surge. Cash or wallet accepted.</p>
+      </div>
+      <div style="height:24px"></div>
+    </section>
+
+    <!-- ==========================================================
+         5 · MATCHING
+         ========================================================== -->
+    <section class="screen" id="matching">
+      <div class="radar">
+        <div class="sweep"></div>
+        <div class="core">🚗</div>
+      </div>
+      <h2 class="match-title">Finding your Vin-Jea<span class="dots-anim"><i></i><i></i><i></i></span></h2>
+      <p class="match-sub" id="matchSub">Scanning drivers around Ariaria Intl. Market, Aba…</p>
+      <div style="margin-top:26px;width:100%;max-width:280px">
+        <div class="glass-sm" style="padding:14px 16px;display:flex;align-items:center;gap:11px">
+          <div style="width:8px;height:8px;border-radius:50%;background:#00e5ff;box-shadow:0 0 12px #00e5ff;animation:blink 1.2s infinite"></div>
+          <div class="grow">
+            <div style="font-size:12px;font-weight:700">Live GPS lock</div>
+            <div class="tiny faint" style="margin-top:2px">Aba, Abia · accuracy 4 m</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         6 · TRIP
+         ========================================================== -->
+    <section class="screen" id="trip">
+
+      <div class="trip-map">
+        <img class="map-photo" src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=60" alt="map">
+        <div class="map-tint"></div>
+
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="routeGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#00e5ff"/>
+              <stop offset="100%" stop-color="#0a84ff"/>
+            </linearGradient>
+            <filter id="glowF">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- city blocks -->
+          <rect class="block" x="20" y="30" width="70" height="46" rx="6"/>
+          <rect class="block" x="118" y="18" width="52" height="58" rx="6"/>
+          <rect class="block" x="196" y="40" width="78" height="40" rx="6"/>
+          <rect class="block" x="300" y="22" width="70" height="52" rx="6"/>
+          <rect class="block" x="34" y="118" width="62" height="52" rx="6"/>
+          <rect class="block" x="150" y="112" width="66" height="46" rx="6"/>
+          <rect class="block" x="248" y="126" width="82" height="44" rx="6"/>
+          <rect class="block" x="60" y="212" width="74" height="52" rx="6"/>
+          <rect class="block" x="176" y="204" width="60" height="58" rx="6"/>
+          <rect class="block" x="272" y="220" width="86" height="48" rx="6"/>
+
+          <!-- roads -->
+          <path class="road" d="M-10 96 H410"/>
+          <path class="road" d="M-10 190 H410"/>
+          <path class="road thin" d="M104 -10 V330"/>
+          <path class="road thin" d="M232 -10 V330"/>
+          <path class="road thin" d="M336 -10 V330"/>
+
+          <!-- route -->
+          <path id="routeBase" d="M 48 268 C 96 250 112 214 152 196 S 214 168 246 132 S 300 84 344 52"/>
+          <path id="routeTrail" d="M 48 268 C 96 250 112 214 152 196 S 214 168 246 132 S 300 84 344 52"/>
+
+          <!-- pickup / drop pins -->
+          <circle class="pin-c" cx="48" cy="268" r="5"/>
+          <circle cx="48" cy="268" r="13" fill="rgba(0,229,255,.16)">
+            <animate attributeName="r" values="8;19;8" dur="2.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle class="pin-c" cx="344" cy="52" r="5" style="fill:#0a84ff"/>
+          <circle cx="344" cy="52" r="13" fill="rgba(10,132,255,.18)">
+            <animate attributeName="r" values="8;19;8" dur="2.2s" begin="1.1s" repeatCount="indefinite"/>
+          </circle>
+
+          <!-- moving car -->
+          <circle class="car-halo" id="carHalo" cx="48" cy="268" r="13"/>
+          <circle id="carDot" cx="48" cy="268" r="6.5"/>
+        </svg>
+
+        <div class="trip-top">
+          <div class="rec-pill" id="recPill"><span class="d"></span> REC · ENCRYPTED</div>
+          <div style="flex:1"></div>
+          <button class="sos-btn" onclick="sosAlert()">SOS</button>
+        </div>
+      </div>
+
+      <div class="trip-sheet">
+        <div class="grabber"></div>
+
+        <div class="trip-progress">
+          <div class="tp-bar"><i id="tpFill"></i></div>
+          <span class="tiny" style="font-weight:700;color:#8ff0ff" id="tpPct">0%</span>
+        </div>
+        <div class="tp-meta">
+          <span id="tpEta">Arriving in 5 min · 6.2 km</span>
+          <span id="tpStatus">Driver on the way</span>
+        </div>
+
+        <div class="driver-row">
+          <div class="d-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Driver"></div>
+          <div class="grow">
+            <div style="font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:6px">
+              Emeka O. <span class="verified">✓</span>
+            </div>
+            <div class="tiny muted" style="margin-top:3px">Toyota Corolla · Silver · 4.9 ★</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+            <div class="plate">ABJ-472-XA</div>
+            <div class="tiny" style="color:#8ff0ff;font-weight:700">98% on-time</div>
+          </div>
+        </div>
+
+        <div class="safety-grid">
+          <div class="safe-btn" id="waBtn" onclick="shareWhatsApp()">
+            <div class="si">💬</div>
+            <div class="st">WhatsApp<br>Live Link</div>
+          </div>
+          <div class="safe-btn" id="audioBtn" onclick="toggleAudio()">
+            <div class="si">🎙</div>
+            <div class="st">Audio<br>Recording</div>
+          </div>
+          <div class="safe-btn" id="devBtn" onclick="simulateDeviation()">
+            <div class="si">⚠️</div>
+            <div class="st">Test Route<br>Alert</div>
+          </div>
+        </div>
+
+        <div class="glass-sm mt16" style="padding:12px 14px;display:flex;align-items:center;gap:10px">
+          <div style="width:7px;height:7px;border-radius:50%;background:#22e0a1;box-shadow:0 0 10px #22e0a1;animation:blink 1.8s infinite"></div>
+          <div class="tiny" style="color:rgba(234,242,255,.72);line-height:1.5">
+            Smart route monitoring is on. We'll check in if the car stops for over 2 minutes.
+          </div>
+        </div>
+
+        <div class="mt16">
+          <button class="btn primary" onclick="endTrip()">End trip · Arrived at destination</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         7 · RECEIPT
+         ========================================================== -->
+    <section class="screen" id="receipt">
+
+      <div class="appbar">
+        <div class="icon-btn" onclick="toast('🧾','Receipt saved to your trips')">🧾</div>
+        <div class="grow"><h2>Trip complete</h2><div class="sub">Aba Town Hall, Asa Road</div></div>
+      </div>
+
+      <div class="glass receipt-hero fade-in d1">
+        <div class="check-circle">✓</div>
+        <div class="tiny faint" style="letter-spacing:1.6px;margin-bottom:8px">TOTAL FARE</div>
+        <div class="fare-big" id="fareBig">₦2,980</div>
+        <div class="tiny muted mt8">Vin-Jea Comfort · 6.2 km · 14 min</div>
+      </div>
+
+      <div class="pad mt16 fade-in d2">
+        <div class="glass" style="padding:6px 16px">
+          <div class="line-item"><span class="k">Base fare</span><span class="v">₦2,400</span></div>
+          <div class="line-item"><span class="k">Distance (6.2 km)</span><span class="v">₦480</span></div>
+          <div class="line-item"><span class="k">Time (14 min)</span><span class="v">₦100</span></div>
+          <div class="line-item"><span class="k">Surge</span><span class="v" style="color:#22e0a1">₦0</span></div>
+          <div class="line-item"><span class="k" style="color:#eaf2ff;font-weight:700">Paid in cash</span><span class="v" style="color:#8ff0ff">₦3,000</span></div>
+        </div>
+      </div>
+
+      <!-- Split fare & instant wallet change -->
+      <div class="wallet-card fade-in d3">
+        <div class="row between">
+          <div>
+            <div class="tiny" style="letter-spacing:1.3px;color:#8ff0ff;font-weight:700">NO-CHANGE SOLUTION</div>
+            <div style="font-size:14px;font-weight:700;margin-top:6px">Driver owes you ₦20 change</div>
+            <div class="tiny muted mt8" style="line-height:1.5;max-width:230px">
+              Instead of hunting for coins, Emeka can push the balance straight into your Vin-Jea wallet.
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div class="tiny faint">WALLET</div>
+            <div class="wallet-bal" id="walletBal">₦0</div>
+          </div>
+        </div>
+        <button class="btn primary mt16" id="walletBtn" onclick="pushChange()">Send ₦20 to my wallet</button>
+        <button class="btn ghost mt8" style="padding:12px;font-size:13px" onclick="toast('👥','Split-fare link copied')">
+          Split this fare with a friend
+        </button>
+      </div>
+
+      <!-- RideCoins + Streak -->
+      <div class="glass coin-card fade-in d4">
+        <div class="row" style="gap:13px">
+          <div class="coin-badge">₦</div>
+          <div class="grow">
+            <div style="font-size:13.5px;font-weight:700">+10 RideCoins earned (₦10)</div>
+            <div class="tiny muted" style="margin-top:3px">Trips ₦2,500 – ₦3,499 · instant bonus</div>
+          </div>
+          <div style="font-family:'Space Grotesk';font-size:20px;font-weight:700;color:#ffcf5c" id="coinTotal">10</div>
+        </div>
+
+        <div style="height:1px;background:rgba(255,255,255,.08);margin:16px 0"></div>
+
+        <div class="row between">
+          <div style="font-size:13px;font-weight:700">Daily streak · 5 rides = 20% off</div>
+          <div class="tiny" style="color:#8ff0ff;font-weight:700" id="streakCount">3 / 5</div>
+        </div>
+        <div class="streak-bar"><i id="streakFill"></i></div>
+        <div class="streak-nodes" id="streakNodes">
+          <div class="snode done">1</div>
+          <div class="snode done">2</div>
+          <div class="snode done">3</div>
+          <div class="snode">4</div>
+          <div class="snode">5</div>
+        </div>
+        <div class="tiny muted mt12" style="line-height:1.5">
+          🎁 2 more rides this week for <b style="color:#8ff0ff">20% off your Friday trip</b> (capped at ₦1,000).
+        </div>
+      </div>
+
+      <div class="pad mt20 fade-in d5">
+        <button class="btn primary" onclick="go('feedback')">Rate your trip</button>
+      </div>
+      <div style="height:24px"></div>
+    </section>
+
+    <!-- ==========================================================
+         8 · FEEDBACK
+         ========================================================== -->
+    <section class="screen" id="feedback">
+
+      <div class="appbar">
+        <div class="icon-btn" onclick="go('receipt')">←</div>
+        <div class="grow"><h2>How was the ride?</h2><div class="sub">Tap what fits — takes 1 second</div></div>
+      </div>
+
+      <div class="glass fade-in d1" style="margin:8px 16px 0;padding:18px 16px">
+        <div class="row" style="gap:12px">
+          <div class="d-avatar" style="width:44px;height:44px;flex:0 0 44px"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Driver"></div>
+          <div class="grow">
+            <div style="font-size:14px;font-weight:700">Emeka O.</div>
+            <div class="tiny muted">ABJ-472-XA · Toyota Corolla</div>
+          </div>
+        </div>
+        <div class="stars" id="stars">
+          <span class="star" data-v="1">★</span>
+          <span class="star" data-v="2">★</span>
+          <span class="star" data-v="3">★</span>
+          <span class="star" data-v="4">★</span>
+          <span class="star" data-v="5">★</span>
+        </div>
+        <div class="tiny center faint" id="starLabel">Tap to rate</div>
+      </div>
+
+      <div class="pad fade-in d2">
+        <div class="tag-group">
+          <div class="tg-title">What went well</div>
+          <div class="chips">
+            <div class="fb-chip pos" onclick="tapFb(this)">🚗 Smooth driving</div>
+            <div class="fb-chip pos" onclick="tapFb(this)">✨ Clean car</div>
+            <div class="fb-chip pos" onclick="tapFb(this)">🧭 Great navigation</div>
+            <div class="fb-chip pos" onclick="tapFb(this)">🤝 Polite driver</div>
+            <div class="fb-chip pos" onclick="tapFb(this)">⏱ On time</div>
+          </div>
+        </div>
+
+        <div class="tag-group">
+          <div class="tg-title">What could be better</div>
+          <div class="chips">
+            <div class="fb-chip con" onclick="tapFb(this)">❄️ Car AC didn't work</div>
+            <div class="fb-chip con" onclick="tapFb(this)">🐌 Late arrival</div>
+            <div class="fb-chip con" onclick="tapFb(this)">🔊 Music too loud</div>
+            <div class="fb-chip con" onclick="tapFb(this)">↩️ Took a longer route</div>
+            <div class="fb-chip con" onclick="tapFb(this)">💬 Too much talking</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad mt24 fade-in d3">
+        <button class="btn primary" onclick="submitFeedback()">Submit feedback</button>
+        <p class="tiny center faint mt12">Your tags help keep Vin-Jea reliable in Aba.</p>
+      </div>
+      <div style="height:24px"></div>
+    </section>
+
+    <!-- ==========================================================
+         9 · SAVE ROUTE / DONE
+         ========================================================== -->
+    <section class="screen" id="saveRoute">
+
+      <div style="width:100%;max-width:340px" class="fade-in d1">
+        <div class="center" style="margin-bottom:22px">
+          <div class="check-circle" style="margin:0 auto 16px">✓</div>
+          <h2 style="font-size:22px">Thanks, Chidi!</h2>
+          <p class="sm muted mt8">Feedback sent. Emeka's rating just updated.</p>
+        </div>
+
+        <div class="glass route-widget-card">
+          <div class="tiny" style="letter-spacing:1.4px;color:#8ff0ff;font-weight:700;margin-bottom:10px">SAVE AS 1-TAP WIDGET</div>
+          <div style="font-size:15px;font-weight:700;line-height:1.35">Ariaria Market, Gate 2 → Aba Town Hall</div>
+          <div class="tiny muted mt8">Save this route and book it again in one tap next time.</div>
+
+          <div class="row mt16" style="gap:9px">
+            <button class="btn ghost slim grow" onclick="finishFlow()" style="width:100%">Not now</button>
+            <button class="btn primary slim grow" onclick="saveWidget()" style="width:100%">Save route</button>
+          </div>
+        </div>
+
+        <div class="glass-sm mt16" style="padding:15px 16px;display:flex;align-items:center;gap:12px">
+          <div class="coin-badge" style="width:38px;height:38px;flex:0 0 38px;font-size:15px">₦</div>
+          <div class="grow">
+            <div style="font-size:12.5px;font-weight:700">Wallet balance</div>
+            <div class="tiny muted" style="margin-top:2px">Ready for your next trip</div>
+          </div>
+          <div style="font-family:'Space Grotesk';font-size:18px;font-weight:700;color:#8ff0ff" id="walletBal2">₦20</div>
+        </div>
+
+        <button class="btn primary mt20" onclick="finishFlow()">Book another Vin-Jea</button>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         OVERLAYS
+         ========================================================== -->
+    <div class="overlay" id="deviationOverlay">
+      <div class="glass alert-card">
+        <div class="alert-ico">⚠️</div>
+        <h3>Everything okay?</h3>
+        <p>We noticed the vehicle stopped for more than 2 minutes off the suggested route. Your safety team has been notified silently.</p>
+        <div class="row" style="gap:9px">
+          <button class="btn ghost" onclick="closeDeviation()">I'm fine</button>
+          <button class="btn danger" onclick="sosAlert()">SOS</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="sosOverlay">
+      <div class="glass alert-card">
+        <div class="alert-ico" style="background:rgba(255,45,85,.16);border-color:rgba(255,45,85,.5);box-shadow:0 0 34px rgba(255,45,85,.35)">🚨</div>
+        <h3 style="color:#ff8fa3">SOS activated</h3>
+        <p>Your live location, driver details and trip audio hash have been sent to Vin-Jea Safety and your emergency contact.</p>
+        <button class="btn ghost" onclick="closeSos()">Cancel alert</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">
+      <span class="ti" id="toastIcon">✅</span>
+      <span id="toastText">Done</span>
+    </div>
+
+  </div><!-- /viewport -->
+</div><!-- /phone -->
+
+<script>
+/* ============================================================
+   VIN-JEA RIDE · APP LOGIC
+   ============================================================ */
+
+/* ---------- STATE ---------- */
+const state = {
+  pickup: 'Ariaria Intl. Market, Gate 2',
+  destination: 'Aba Town Hall, Asa Road',
+  userName: 'Chidi Okafor',
+  email: '',
+  phone: '',
+  model: 'Comfort',
+  price: 2980,
+  wallet: 0,
+  coins: 0,
+  ridesToday: 3,          // already 3 rides done today (demo)
+  cashPaid: 3000,
+  change: 20,
+  resetCodeExpiresAt: 0
+};
+let otpCountdown = null;
+
+const PICKUPS = [
+  'Ariaria Intl. Market, Gate 2',
+  'Aba Tower, Asa Road',
+  'Ogbor Hill Junction',
+  'Cemetery Road, Aba',
+  'Port Harcourt Road, Aba'
+];
+
+/* ---------- SCREEN ROUTER ---------- */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.add('active');
+  el.scrollTop = 0;
+  if(id === 'profile') populateProfile();
+  if(id === 'verifyOtp') updateOtpExpiry();
+  if(id === 'trip') startTrip();
+}
+
+/* ---------- CLOCK ---------- */
+function tickClock(){
+  const d = new Date();
+  let h = d.getHours(), m = String(d.getMinutes()).padStart(2,'0');
+  const ap = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  document.getElementById('clock').textContent = h + ':' + m;
+}
+tickClock(); setInterval(tickClock, 30000);
+
+/* ---------- GREETING ---------- */
+(function greet(){
+  const h = new Date().getHours();
+  const g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('greeting').textContent = g + ', ' + state.userName.split(' ')[0];
+})();
+
+/* ============================================================
+   SPLASH → ONBOARDING (15 second sequence)
+   ============================================================ */
+let obIndex = 0;
+let obTimer = null;
+let flowStarted = false;
+
+setTimeout(() => {
+  go('onboard');
+  startOnboardingTimer();
+}, 3000);
+
+function startOnboardingTimer(){
+  clearInterval(obTimer);
+  obTimer = setInterval(() => {
+    if(obIndex >= 2){ endOnboarding(); }
+    else { showSlide(obIndex + 1); }
+  }, 4000); // 3s splash + 3×4s onboarding = 15s
+}
+
+function showSlide(i){
+  obIndex = i;
+  document.querySelectorAll('.ob-slide').forEach(s =>
+    s.classList.toggle('on', Number(s.dataset.slide) === i)
+  );
+  document.querySelectorAll('#obDots i').forEach((d, k) =>
+    d.classList.toggle('on', k === i)
+  );
+}
+
+function nextSlide(manual){
+  if(manual){ clearInterval(obTimer); }
+  if(obIndex >= 2){ endOnboarding(); return; }
+  showSlide(obIndex + 1);
+  if(manual) startOnboardingTimer();
+}
+
+function skipOnboarding(){ endOnboarding(); }
+
+function endOnboarding(){
+  if(flowStarted) return;
+  flowStarted = true;
+  clearInterval(obTimer);
+  go('home');
+}
+
+/* ============================================================
+   HOME ACTIONS
+   ============================================================ */
+function setPickup(name){
+  state.pickup = name;
+  document.getElementById('pickupVal').textContent = name;
+  go('booking');
+  toast('📍', 'Pickup set: ' + name);
+}
+
+function toggleSavedRoute(button){
+  const card = button.closest('.quick-route-wrap');
+  const expanded = card.classList.toggle('expanded');
+  button.setAttribute('aria-expanded', String(expanded));
+}
+
+function quickBook(pickup, destination){
+  state.pickup = pickup;
+  state.destination = destination;
+  document.getElementById('pickupVal').textContent = state.pickup;
+  document.getElementById('destVal').textContent = state.destination;
+  go('booking');
+  toast('⚡', '1-tap route loaded · ' + state.pickup);
+}
+
+/* ---------- PROFILE & ACCOUNT ---------- */
+function populateProfile(){
+  document.getElementById('profileName').textContent = state.userName;
+  document.getElementById('profileEmail').textContent = state.email || 'Not signed in';
+  document.getElementById('profileNameInput').value = state.userName;
+  document.getElementById('profileEmailInput').value = state.email;
+  document.getElementById('profilePhoneInput').value = state.phone;
+}
+
+function saveProfile(event){
+  event.preventDefault();
+  state.userName = document.getElementById('profileNameInput').value.trim();
+  state.email = document.getElementById('profileEmailInput').value.trim();
+  state.phone = document.getElementById('profilePhoneInput').value.trim();
+  document.getElementById('greeting').textContent = 'Good to see you, ' + state.userName.split(' ')[0];
+  populateProfile();
+  toast('✅', 'Profile changes saved');
+}
+
+function toggleSetting(button){
+  const enabled = button.classList.toggle('on');
+  button.setAttribute('aria-pressed', String(enabled));
+}
+
+function createAccount(event){
+  event.preventDefault();
+  state.userName = document.getElementById('signupName').value.trim();
+  state.email = document.getElementById('signupEmail').value.trim();
+  state.phone = document.getElementById('signupPhone').value.trim();
+  document.getElementById('greeting').textContent = 'Good to see you, ' + state.userName.split(' ')[0];
+  go('home');
+  toast('✅', 'Account created · welcome to Vin-Jea');
+}
+
+function loginAccount(event){
+  event.preventDefault();
+  state.email = document.getElementById('loginEmail').value.trim();
+  go('home');
+  toast('✅', 'You are logged in');
+}
+
+function signOut(){
+  state.email = '';
+  state.phone = '';
+  go('login');
+  toast('👋', 'You have been signed out');
+}
+
+function sendResetCode(event){
+  event.preventDefault();
+  state.email = document.getElementById('resetEmail').value.trim();
+  document.getElementById('otpDestination').textContent = state.email;
+  beginOtpExpiry();
+  go('verifyOtp');
+  toast('✉️', 'Demo code sent · use 123456');
+}
+
+function beginOtpExpiry(){
+  state.resetCodeExpiresAt = Date.now() + 60000;
+  clearInterval(otpCountdown);
+  otpCountdown = setInterval(updateOtpExpiry, 1000);
+  const error = document.getElementById('otpError');
+  if(error) error.classList.remove('show');
+}
+
+function updateOtpExpiry(){
+  const label = document.getElementById('otpExpiry');
+  if(!label) return;
+  const seconds = Math.max(0, Math.ceil((state.resetCodeExpiresAt - Date.now()) / 1000));
+  if(seconds === 0 && state.resetCodeExpiresAt){
+    label.textContent = 'This code has expired. Request a new one to continue.';
+    showOtpError('This verification code has expired. Request a new code and try again.');
+    clearInterval(otpCountdown);
+  } else {
+    label.textContent = 'Code expires in ' + seconds + ' seconds.';
+  }
+}
+
+function showOtpError(message){
+  const error = document.getElementById('otpError');
+  error.textContent = message;
+  error.classList.add('show');
+}
+
+function verifyResetCode(event){
+  event.preventDefault();
+  if(Date.now() >= state.resetCodeExpiresAt){
+    showOtpError('This verification code has expired. Request a new code and try again.');
+    updateOtpExpiry();
+    return;
+  }
+  if(document.getElementById('otpCode').value !== '123456'){
+    showOtpError('That code is invalid. Check the 6 digits and try again.');
+    return;
+  }
+  clearInterval(otpCountdown);
+  go('newPassword');
+}
+
+function resendResetCode(){
+  document.getElementById('otpCode').value = '';
+  beginOtpExpiry();
+  updateOtpExpiry();
+  toast('✉️', 'New demo code sent · use 123456');
+}
+
+function updatePassword(event){
+  event.preventDefault();
+  const password = document.getElementById('newPasswordValue').value;
+  const confirm = document.getElementById('confirmPasswordValue').value;
+  const error = document.getElementById('passwordError');
+  if(password !== confirm){
+    error.textContent = 'Passwords do not match. Please try again.';
+    error.classList.add('show');
+    return;
+  }
+  clearInterval(otpCountdown);
+  go('resetSuccess');
+}
+
+/* ============================================================
+   BOOKING
+   ============================================================ */
+function cyclePickup(){
+  const i = PICKUPS.indexOf(state.pickup);
+  state.pickup = PICKUPS[(i + 1) % PICKUPS.length];
+  document.getElementById('pickupVal').textContent = state.pickup;
+}
+
+function selectModel(el){
+  document.querySelectorAll('.model').forEach(m => m.classList.remove('sel'));
+  el.classList.add('sel');
+  state.model = el.dataset.model;
+  state.price = Number(el.dataset.price);
+  const btn = document.querySelector('#booking .btn.primary');
+  btn.textContent = `Confirm Vin-Jea ${state.model} · ₦${state.price.toLocaleString()}`;
+}
+
+function togglePref(el){
+  el.classList.toggle('on');
+}
+
+function tapChip(el, msg){
+  el.classList.toggle('on');
+  if(el.classList.contains('on')) toast('💬', 'Preset sent: “' + msg + '”');
+}
+
+let micOn = false;
+function toggleMic(){
+  micOn = !micOn;
+  const btn = document.getElementById('micBtn');
+  const wave = document.getElementById('wave');
+  const label = document.getElementById('micLabel');
+  btn.classList.toggle('rec', micOn);
+  wave.classList.toggle('play', micOn);
+  label.textContent = micOn ? 'Recording voice note… tap to stop' : 'Hold to record a voice note';
+  if(!micOn) toast('🎙', 'Voice note sent to Emeka');
+}
+
+/* ============================================================
+   MATCHING → TRIP
+   ============================================================ */
+function confirmRide(){
+  go('matching');
+  const sub = document.getElementById('matchSub');
+  const steps = [
+    'Scanning drivers around Ariaria Intl. Market, Aba…',
+    '3 drivers nearby · checking reliability scores…',
+    'Emeka O. accepted · 4.9 ★ · 98% on-time'
+  ];
+  let i = 0;
+  const t = setInterval(() => {
+    i++;
+    if(i < steps.length){ sub.textContent = steps[i]; }
+    else {
+      clearInterval(t);
+      go('trip');
+    }
+  }, 1300);
+}
+
+/* ============================================================
+   TRIP · LIVE GPS TRACK ANIMATION
+   ============================================================ */
+let tripRAF = null;
+let tripProgress = 0;
+let tripRunning = false;
+let deviationTimer = null;
+
+function startTrip(){
+  if(tripRunning) return;
+  tripRunning = true;
+  tripProgress = 0;
+
+  const route = document.getElementById('routeTrail');
+  const halo  = document.getElementById('carHalo');
+  const dot   = document.getElementById('carDot');
+  const total = route.getTotalLength();
+
+  route.style.strokeDasharray  = total;
+  route.style.strokeDashoffset = total;
+
+  const fill   = document.getElementById('tpFill');
+  const pct    = document.getElementById('tpPct');
+  const eta    = document.getElementById('tpEta');
+  const status = document.getElementById('tpStatus');
+
+  function frame(){
+    if(!tripRunning) return;
+    tripProgress += 0.0022;
+    if(tripProgress >= 1) tripProgress = 1;
+
+    // move car along the real path
+    const pt = route.getPointAtLength(total * tripProgress);
+    dot.setAttribute('cx', pt.x);
+    dot.setAttribute('cy', pt.y);
+    halo.setAttribute('cx', pt.x);
+    halo.setAttribute('cy', pt.y);
+
+    // draw travelled trail
+    route.style.strokeDashoffset = total * (1 - tripProgress);
+
+    // UI
+    const p = Math.round(tripProgress * 100);
+    fill.style.width = p + '%';
+    pct.textContent = p + '%';
+
+    const minsLeft = Math.max(0, Math.round(14 * (1 - tripProgress)));
+    const kmLeft = (6.2 * (1 - tripProgress)).toFixed(1);
+    eta.textContent = minsLeft > 0
+      ? `Arriving in ${minsLeft} min · ${kmLeft} km`
+      : 'Arriving now';
+
+    if(tripProgress > 0.12 && tripProgress < 0.9) status.textContent = 'On route · monitored';
+    if(tripProgress >= 0.9) status.textContent = 'Approaching destination';
+
+    if(tripProgress < 1) tripRAF = requestAnimationFrame(frame);
+    else { tripRunning = false; status.textContent = 'Arrived'; }
+  }
+  cancelAnimationFrame(tripRAF);
+  tripRAF = requestAnimationFrame(frame);
+
+  // automatic route-deviation check-in after 9 seconds (demo)
+  clearTimeout(deviationTimer);
+  deviationTimer = setTimeout(() => {
+    if(document.getElementById('trip').classList.contains('active')) {
+      openDeviation();
+    }
+  }, 9000);
+}
+
+function endTrip(){
+  tripRunning = false;
+  cancelAnimationFrame(tripRAF);
+  clearTimeout(deviationTimer);
+
+  // compute coins: ₦2,500–₦3,499 → 10 RideCoins
+  const fare = state.price;
+  state.coins += (fare >= 2500 && fare <= 3499) ? 10 : 5;
+  document.getElementById('fareBig').textContent = '₦' + fare.toLocaleString();
+  document.getElementById('coinTotal').textContent = state.coins;
+  document.getElementById('homeCoins').textContent = state.coins;
+
+  go('receipt');
+
+  // animate streak + wallet after mount
+  setTimeout(() => {
+    // streak: rides above ₦3,000 count toward 5/day
+    if(fare > 3000) state.ridesToday = Math.min(5, state.ridesToday + 1);
+    const pctStreak = (state.ridesToday / 5) * 100;
+    document.getElementById('streakFill').style.width = pctStreak + '%';
+    document.getElementById('streakCount').textContent = state.ridesToday + ' / 5';
+    document.querySelectorAll('#streakNodes .snode').forEach((n, i) => {
+      n.classList.toggle('done', i < state.ridesToday);
+    });
+  }, 300);
+}
+
+/* ---------- SAFETY FEATURES ---------- */
+function shareWhatsApp(){
+  document.getElementById('waBtn').classList.add('on');
+  toast('💬', 'Live link sent — opens in any browser, no app needed');
+}
+
+let audioOn = false;
+function toggleAudio(){
+  audioOn = !audioOn;
+  document.getElementById('audioBtn').classList.toggle('on', audioOn);
+  document.getElementById('recPill').classList.toggle('on', audioOn);
+  toast('🎙', audioOn
+    ? 'Encrypted audio recording started (device-only)'
+    : 'Audio recording stopped');
+}
+
+function simulateDeviation(){ openDeviation(); }
+
+function openDeviation(){
+  document.getElementById('deviationOverlay').classList.add('show');
+}
+function closeDeviation(){
+  document.getElementById('deviationOverlay').classList.remove('show');
+  toast('✅', 'Thanks — your safety team has been updated');
+}
+function sosAlert(){
+  document.getElementById('deviationOverlay').classList.remove('show');
+  document.getElementById('sosOverlay').classList.add('show');
+}
+function closeSos(){
+  document.getElementById('sosOverlay').classList.remove('show');
+}
+
+/* ============================================================
+   RECEIPT · WALLET CHANGE
+   ============================================================ */
+function pushChange(){
+  const btn = document.getElementById('walletBtn');
+  if(btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  let v = 0;
+  const target = state.change;
+  const step = setInterval(() => {
+    v += 1;
+    if(v >= target){ v = target; clearInterval(step); }
+    document.getElementById('walletBal').textContent = '₦' + v;
+  }, 28);
+
+  state.wallet += target;
+  document.getElementById('walletBal2').textContent = '₦' + state.wallet;
+
+  setTimeout(() => {
+    btn.textContent = '✓ ₦20 added to wallet';
+    btn.style.opacity = '.75';
+    toast('💰', '₦20 change moved to your Vin-Jea wallet');
+  }, 700);
+}
+
+/* ============================================================
+   FEEDBACK
+   ============================================================ */
+let rating = 0;
+document.querySelectorAll('#stars .star').forEach(s => {
+  s.addEventListener('click', () => {
+    rating = Number(s.dataset.v);
+    document.querySelectorAll('#stars .star').forEach(x =>
+      x.classList.toggle('on', Number(x.dataset.v) <= rating)
+    );
+    const labels = ['', 'Poor', 'Fair', 'Good', 'Great', 'Excellent'];
+    document.getElementById('starLabel').textContent = labels[rating] + ' · ' + rating + '/5';
+  });
+});
+
+function tapFb(el){ el.classList.toggle('on'); }
+
+function submitFeedback(){
+  const n = document.querySelectorAll('.fb-chip.on').length;
+  toast('✨', n ? n + ' tag' + (n > 1 ? 's' : '') + ' sent — thank you!' : 'Feedback saved');
+  setTimeout(() => go('saveRoute'), 700);
+}
+
+/* ============================================================
+   SAVE ROUTE → HOME
+   ============================================================ */
+function saveWidget(){
+  toast('⚡', 'Route saved as a 1-tap widget');
+  setTimeout(finishFlow, 800);
+}
+
+function finishFlow(){
+  go('home');
+  setTimeout(() => toast('🚗', 'Ready when you are, Chidi'), 500);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+let toastTimer = null;
+function toast(icon, text){
+  const t = document.getElementById('toast');
+  document.getElementById('toastIcon').textContent = icon;
+  document.getElementById('toastText').textContent = text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ============================================================
+   KEYBOARD SHORTCUTS (dev demo)
+   ============================================================ */
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight'){
+    const order = ['splash','onboard','home','booking','matching','trip','receipt','feedback','saveRoute'];
+    const cur = document.querySelector('.screen.active')?.id;
+    const i = order.indexOf(cur);
+    if(i > -1 && i < order.length - 1) go(order[i + 1]);
+  }
+});
+</script>
+</body>
+</html>
